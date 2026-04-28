@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Mock Test</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body style="background: linear-gradient(135deg, #667eea, #764ba2); color:white;">
+<h3 style="text-align:right; margin:20px;">
+    ⏱ Time Left: <span id="timer">60</span> sec
+</h3>
+<div class="container mt-5">
+    <h2>Mock Test</h2>
+
+    <form action="/submitTest" method="post">
+
+        <div th:each="q : ${questions}">
+            <h4 th:text="${q.question}"></h4>
+
+            <input type="radio" th:name="${q.id}" th:value="${q.option1}">
+            <span th:text="${q.option1}"></span><br>
+
+            <input type="radio" th:name="${q.id}" th:value="${q.option2}">
+            <span th:text="${q.option2}"></span><br>
+
+            <input type="radio" th:name="${q.id}" th:value="${q.option3}">
+            <span th:text="${q.option3}"></span><br>
+
+            <input type="radio" th:name="${q.id}" th:value="${q.option4}">
+            <span th:text="${q.option4}"></span><br>
+
+            <hr>
+        </div>
+
+        <button type="submit" id="submitBtn" class="btn btn-success">
+            Submit Test
+        </button>
+
+    </form>
+
+</div>
+<script>
+    let timeLeft = 60; // seconds
+    let timer = document.getElementById("timer");
+    let form = document.querySelector("form");
+    let submitBtn = document.getElementById("submitBtn");
+
+    let countdown = setInterval(() => {
+        timeLeft--;
+        timer.innerText = timeLeft;
+
+        if (timeLeft <= 10) {
+            timer.style.color = "red";
+        }
+
+        if (timeLeft <= 0) {
+            clearInterval(countdown);
+            alert("Time's up! Test auto-submitted.");
+            form.submit(); // auto submit
+        }
+    }, 1000);
+
+    // prevent multiple clicks
+    form.addEventListener("submit", function () {
+        submitBtn.disabled = true;
+    });
+</script>
+</body>
+</html>
